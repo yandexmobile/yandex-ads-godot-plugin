@@ -1,12 +1,6 @@
-# Mobile Ads SDK for Godot
+# Yandex Mobile Ads Plugin for Godot
 
-Try Yandex demo ads in a standalone Godot project. The sample covers sticky and inline banners, interstitial, rewarded, and app-open ads.
-
-## Requirements
-
-- Godot **4.7.2** with matching export templates.
-- Android SDK, JDK 17, and the Gradle build template for Android. The plugin uses Mobile Ads SDK **8.8.0**.
-- macOS with Xcode 27.2 or later and your app's Apple signing settings for iOS. The plugin uses Mobile Ads SDK **8.8.1**.
+Integrate the Yandex Mobile Ads SDK into Godot apps for Android and iOS.
 
 ## Try the sample
 
@@ -15,73 +9,27 @@ Try Yandex demo ads in a standalone Godot project. The sample covers sticky and 
 3. Follow the [Android or iOS export instructions](INSTALL.md) and run the app on your device. The desktop app lets you browse the screens.
 4. Choose a format and tap **Load ad**. When an interstitial or rewarded ad is ready, tap **Show ad** and check the event log. For **AppOpen**, wait for the ready message, send the app to the background, and return. Banners appear as native overlays at the bottom of the safe area.
 
-## Integrate the plugin
+## Integration
 
-Install the same platform ZIP in your app's Godot project and enable the plugin. Attach this script to a Button and run your Android or iOS export. Apply your application's privacy choices before initializing the SDK.
+Use Godot 4.7.2 with matching export templates.
 
-```gdscript
-extends Button
+1. Extract the same platform ZIP next to your app’s `project.godot`.
+2. Enable **YandexMobileAds** under **Project > Project Settings > Plugins**.
 
-var _loader := YandexInterstitialAdLoader.new()
-var _ad: YandexInterstitialAd
-var _shown := false
+### Android
 
+1. Install the Android SDK and JDK 17. Set their paths in **Editor Settings > Export > Android**.
+2. Select **Project > Install Android Build Template**. In the Android export preset, enable **Use Gradle Build** and configure the package name and signing.
+3. Export the app. Gradle resolves the SDK automatically. See the [Android export guide](INSTALL.md#android).
 
-func _ready() -> void:
-	text = "Load ad"
-	disabled = true
-	YandexAds.set_user_consent(false)
-	_loader.ad_loaded.connect(_loaded)
-	_loader.ad_failed_to_load.connect(_failed)
-	pressed.connect(_on_pressed)
-	var result := YandexAds.initialize(func() -> void: disabled = false)
-	if result != OK:
-		text = "Initialization unavailable: " + error_string(result)
+### iOS
 
+1. Use macOS with Xcode 27.2 or later. In the iOS export preset, set the bundle identifier and Team ID, then enable **Export Project Only** and the **YandexMobileAds** plugin.
+2. Export the Xcode project from Godot. Open it in Xcode, resolve the Swift packages, and build with your app's signing settings. See the [iOS export guide](INSTALL.md#ios).
 
-func _on_pressed() -> void:
-	disabled = true
-	var result := _ad.show() if _ad != null else _loader.load_ad(YandexAdRequest.new("demo-interstitial-yandex"))
-	if result != OK:
-		push_warning(error_string(result))
-		disabled = false
+### Initialize the SDK
 
-
-func _loaded(ad: YandexInterstitialAd) -> void:
-	_ad = ad
-	_shown = false
-	_ad.ad_shown.connect(func() -> void: _shown = true)
-	_ad.ad_dismissed.connect(_reset)
-	_ad.ad_failed_to_show.connect(_failed)
-	text = "Show ad"
-	disabled = false
-
-
-func _failed(error: YandexAdError) -> void:
-	push_warning(error.description)
-	if _ad != null and not _shown and error.origin == YandexAdError.Origin.PLUGIN and error.plugin_code == ERR_UNAVAILABLE:
-		disabled = false
-		return
-	_reset()
-
-
-func _reset() -> void:
-	if _ad != null:
-		_ad.dispose()
-		_ad = null
-	text = "Load ad"
-	disabled = false
-
-
-func _exit_tree() -> void:
-	_loader.dispose()
-	if _ad != null:
-		_ad.dispose()
-```
-
-Both mobile exports enable Yandex Mobile Mediation with test configuration. [Configure mediation for your app](INSTALL.md#mediation).
-
-See the sample's [format scripts](demo/) for complete usage. On iOS, the AppOpen sample shows on return if the ad was ready before the app entered the background.
+Call `YandexAds.initialize(on_completed)` and start loading ads after the callback. See the [integration example](demo/main.gd) and [mediation setup](INSTALL.md#mediation).
 
 ## Documentation and license
 
