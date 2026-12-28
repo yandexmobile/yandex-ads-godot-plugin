@@ -34,3 +34,5 @@ Call `YandexAds.initialize(on_completed)` and start loading ads after the callba
 ## Documentation and license
 
 [Mobile Ads SDK documentation](https://ads.yandex.com/helpcenter/en/dev/) · [Mobile Ads SDK license](https://yandex.com/legal/mobileads_sdk_agreement/)
+
+The plugin and sample are licensed under the [Apache License 2.0](LICENSE). See [NOTICES](NOTICES) for third-party acknowledgments and [CONTRIBUTING](CONTRIBUTING) for the contributor agreement.
