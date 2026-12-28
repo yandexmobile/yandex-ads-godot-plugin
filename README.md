@@ -31,6 +31,10 @@ Use Godot 4.7.2 with matching export templates.
 
 Call `YandexAds.initialize(on_completed)` and start loading ads after the callback. See the [integration example](demo/main.gd) and [mediation setup](INSTALL.md#mediation).
 
+## Build from source
+
+The [Godot plugin](addons/yandex_mobile_ads/) includes GDScript and editor integration. To build the [Android](native/android/) or [iOS](native/ios/) bridge locally, follow the [build instructions](BUILD.md).
+
 ## Documentation and license
 
 [Mobile Ads SDK documentation](https://ads.yandex.com/helpcenter/en/dev/) · [Mobile Ads SDK license](https://yandex.com/legal/mobileads_sdk_agreement/)

@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.library' version '8.6.1'
+    id 'org.jetbrains.kotlin.android' version '2.1.21'
+}
+
+android {
+    namespace 'com.yandex.mobile.ads.godot'
+    compileSdk 36
+    buildToolsVersion '36.1.0'
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets.test.java.srcDirs = ['../../tests/native_banner_android/src/test/kotlin']
+    testOptions.unitTests.includeAndroidResources = true
+}
+
+if (!project.hasProperty('godotAar')) {
+    throw new GradleException('godotAar must be the absolute matching Godot 4.7.2 release AAR')
+}
+dependencies {
+    compileOnly files(project.property('godotAar'))
+    implementation 'com.yandex.android:mobileads:8.8.0'
+    testImplementation files(project.property('godotAar'))
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+    testImplementation 'org.mockito:mockito-core:5.18.0'
+}
+
+if (project.hasProperty('nativeBuildDir')) {
+    layout.buildDirectory.set(file(project.property('nativeBuildDir')))
+}

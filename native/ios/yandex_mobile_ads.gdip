@@ -1,0 +1,11 @@
+[config]
+name="YandexMobileAds"
+binary="YandexMobileAds.release.xcframework"
+initialization="yandex_mobile_ads_init"
+deinitialization="yandex_mobile_ads_deinit"
+
+[dependencies]
+linked=[]
+embedded=[]
+system=["Foundation.framework"]
+linker_flags=["-ObjC"]
